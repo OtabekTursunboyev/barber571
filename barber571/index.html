@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NOIR BARBER — Premium Sartaroshxona</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Oswald:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --gold: #C9A84C;
+      --gold-l: #E8C97A;
+      --black: #09090B;
+      --dark: #111113;
+      --dark2: #18181B;
+      --cream: #F5EDD6;
+      --gray: #71717A;
+      --red: #EF4444;
+      --green: #22C55E;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* ── NAV ─────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 56px;
+      transition: background 0.4s, padding 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(9,9,11,0.96);
+      padding: 14px 56px;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 900;
+      letter-spacing: 7px; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .logo em { color: var(--cream); font-style: normal; }
+    nav ul { list-style:none; display:flex; gap:38px; }
+    nav a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px; font-weight: 200;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gray); text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav a:hover, nav a.active { color: var(--gold); }
+    .nav-cta {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; font-weight: 400;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--black); background: var(--gold);
+      border: none; padding: 11px 26px; cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-l); transform: translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:24px; height:2px; background:var(--cream); transition:0.3s; }
+
+    /* ── HERO ────────────────────────── */
+    #hero {
+      height: 100vh; display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+      background: var(--black);
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 60% 70% at 65% 25%, rgba(201,168,76,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 15% 75%, rgba(201,168,76,0.04) 0%, transparent 55%);
+    }
+    .hero-grid {
+      position:absolute; inset:0;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 54px, rgba(201,168,76,0.025) 54px, rgba(201,168,76,0.025) 55px),
+        repeating-linear-gradient(-45deg, transparent, transparent 54px, rgba(201,168,76,0.015) 54px, rgba(201,168,76,0.015) 55px);
+    }
+    .hero-content { position:relative; z-index:2; text-align:center; }
+    .hero-tag {
+      font-family:'Oswald', sans-serif;
+      font-size:10px; font-weight:200; letter-spacing:9px; text-transform:uppercase;
+      color: var(--gold);
+      display:flex; align-items:center; gap:14px; justify-content:center;
+      margin-bottom:28px;
+      opacity:0; transform:translateY(18px);
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero-tag::before, .hero-tag::after { content:''; width:36px; height:1px; background:var(--gold); opacity:0.45; }
+    .hero-h1 {
+      font-family:'Playfair Display', serif;
+      font-size: clamp(62px, 11vw, 148px);
+      font-weight:900; line-height:0.88; letter-spacing:-3px;
+      color: var(--cream);
+      opacity:0; transform:translateY(30px);
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+    .hero-h1 .accent { color: var(--gold); }
+    .hero-h1 .italic { font-style:italic; font-weight:400; color:rgba(245,237,214,0.5); }
+    .hero-sub {
+      font-style:italic; font-size: clamp(16px,2.2vw,26px); font-weight:300;
+      color:rgba(245,237,214,0.45); letter-spacing:2px;
+      margin: 22px 0 52px;
+      opacity:0; animation: fadeUp 0.9s ease 0.65s forwards;
+    }
+    .hero-btns {
+      display:flex; gap:18px; justify-content:center;
+      opacity:0; animation: fadeUp 0.9s ease 0.85s forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity:1; transform:translateY(0); }
+    }
+    .btn-gold {
+      font-family:'Oswald', sans-serif; font-size:11px; font-weight:400;
+      letter-spacing:4px; text-transform:uppercase;
+      color:var(--black); background:var(--gold);
+      border:none; padding:18px 46px; cursor:pointer; text-decoration:none;
+      transition:background 0.3s, transform 0.2s, box-shadow 0.3s;
+      display:inline-block;
+    }
+    .btn-gold:hover { background:var(--gold-l); transform:translateY(-2px); box-shadow:0 14px 36px rgba(201,168,76,0.25); }
+    .btn-outline {
+      font-family:'Oswald', sans-serif; font-size:11px; font-weight:200;
+      letter-spacing:4px; text-transform:uppercase;
+      color:var(--cream); background:transparent;
+      border:1px solid rgba(245,237,214,0.22);
+      padding:18px 46px; cursor:pointer; text-decoration:none;
+      transition:border-color 0.3s, color 0.3s;
+      display:inline-block;
+    }
+    .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+    .hero-scroll {
+      position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:var(--gray); font-family:'Oswald',sans-serif;
+      font-size:9px; letter-spacing:3px; text-transform:uppercase;
+    }
+    .scroll-bar {
+      width:1px; height:56px;
+      background:linear-gradient(to bottom, var(--gold), transparent);
+      animation:pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+    /* ── MARQUEE ─────────────────────── */
+    .marquee-wrap {
+      background:var(--gold); overflow:hidden;
+      padding:16px 0; white-space:nowrap;
+    }
+    .marquee-track {
+      display:inline-block;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    @keyframes marqueeScroll { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    .marquee-item {
+      display:inline-block; padding:0 40px;
+      font-family:'Oswald',sans-serif; font-size:11px; font-weight:400;
+      letter-spacing:4px; text-transform:uppercase; color:var(--black);
+    }
+    .marquee-dot { display:inline-block; width:4px; height:4px; background:var(--black); border-radius:50%; vertical-align:middle; margin:0 20px; opacity:0.4; }
+
+    /* ── SECTIONS BASE ───────────────── */
+    section { padding:110px 56px; }
+    .sec-tag {
+      font-family:'Oswald',sans-serif; font-size:10px; font-weight:200;
+      letter-spacing:6px; text-transform:uppercase; color:var(--gold);
+      display:flex; align-items:center; gap:14px; margin-bottom:18px;
+    }
+    .sec-tag::after { content:''; width:28px; height:1px; background:var(--gold); opacity:0.5; }
+    .sec-title {
+      font-family:'Playfair Display',serif;
+      font-size: clamp(36px,5vw,66px); font-weight:700; line-height:1.05;
+      color:var(--cream);
+    }
+
+    /* ── ABOUT ──────────────────────── */
+    #about {
+      background:var(--dark);
+      border-top:1px solid rgba(201,168,76,0.08);
+    }
+    .about-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:88px; align-items:center;
+    }
+    .about-visual {
+      position:relative; height:540px;
+    }
+    .about-box {
+      width:100%; height:100%;
+      background:var(--dark2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:100px;
+      position:relative; overflow:hidden;
+    }
+    .about-box::after {
+      content:'';
+      position:absolute; inset:0;
+      background:repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(201,168,76,0.03) 5px, rgba(201,168,76,0.03) 6px);
+    }
+    .about-badge {
+      position:absolute; bottom:-20px; right:-20px;
+      width:124px; height:124px; background:var(--gold);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:1;
+    }
+    .about-badge strong {
+      font-family:'Playfair Display',serif; font-size:46px; font-weight:900;
+      color:var(--black); line-height:1;
+    }
+    .about-badge span {
+      font-family:'Oswald',sans-serif; font-size:9px; letter-spacing:2px;
+      text-transform:uppercase; color:var(--black); opacity:0.7;
+    }
+    .about-text p {
+      font-size:18px; line-height:1.9; color:rgba(245,237,214,0.6); margin-bottom:22px;
+    }
+    .about-stats {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1px; background:rgba(201,168,76,0.1); margin-top:48px;
+    }
+    .stat { background:var(--dark); padding:28px 20px; text-align:center; }
+    .stat strong {
+      font-family:'Playfair Display',serif; font-size:42px; font-weight:900;
+      color:var(--gold); display:block;
+    }
+    .stat span {
+      font-family:'Oswald',sans-serif; font-size:9px; font-weight:200;
+      letter-spacing:3px; text-transform:uppercase; color:var(--gray);
+    }
+
+    /* ── SERVICES ───────────────────── */
+    #services { background:var(--black); }
+    .services-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1px; background:rgba(201,168,76,0.06); margin-top:60px;
+    }
+    .svc-card {
+      background:var(--dark); padding:48px 40px;
+      position:relative; overflow:hidden; cursor:pointer;
+      transition:background 0.35s;
+    }
+    .svc-card::before {
+      content:''; position:absolute; top:0; left:0;
+      width:3px; height:0; background:var(--gold);
+      transition:height 0.4s ease;
+    }
+    .svc-card:hover { background:var(--dark2); }
+    .svc-card:hover::before { height:100%; }
+    .svc-icon { font-size:38px; margin-bottom:24px; display:block; }
+    .svc-name {
+      font-family:'Playfair Display',serif; font-size:24px; font-weight:700;
+      color:var(--cream); margin-bottom:12px;
+    }
+    .svc-desc { font-size:15px; line-height:1.8; color:rgba(245,237,214,0.45); margin-bottom:28px; }
+    .svc-price {
+      font-family:'Oswald',sans-serif; font-size:11px; font-weight:200;
+      letter-spacing:2px; color:var(--gold);
+    }
+    .svc-price strong {
+      font-family:'Playfair Display',serif; font-size:30px; font-weight:700;
+      margin-right:5px;
+    }
+    .svc-skeleton { background:linear-gradient(90deg, var(--dark2) 25%, var(--dark) 50%, var(--dark2) 75%); background-size:200%; animation:shimmer 1.5s infinite; }
+    @keyframes shimmer { 0%{background-position:200%} 100%{background-position:-200%} }
+
+    /* ── GALLERY ───────────────────── */
+    #gallery { background:var(--dark); border-top:1px solid rgba(201,168,76,0.06); }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-template-rows:repeat(2,240px);
+      gap:4px; margin-top:60px;
+    }
+    .gal-item {
+      overflow:hidden; position:relative; cursor:pointer;
+    }
+    .gal-item:first-child { grid-column:1/3; grid-row:1/3; }
+    .gal-inner {
+      width:100%; height:100%; background:var(--dark2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:70px; position:relative;
+      transition:transform 0.55s ease;
+    }
+    .gal-inner::after {
+      content:''; position:absolute; inset:0;
+      background:repeating-linear-gradient(45deg, transparent, transparent 9px, rgba(201,168,76,0.025) 9px, rgba(201,168,76,0.025) 10px);
+    }
+    .gal-item:hover .gal-inner { transform:scale(1.07); }
+    .gal-overlay {
+      position:absolute; inset:0; z-index:1;
+      background:rgba(9,9,11,0);
+      display:flex; align-items:center; justify-content:center;
+      transition:background 0.35s;
+    }
+    .gal-item:hover .gal-overlay { background:rgba(9,9,11,0.55); }
+    .gal-plus {
+      font-size:26px; color:var(--gold);
+      opacity:0; transform:scale(0.5);
+      transition:opacity 0.3s, transform 0.3s;
+    }
+    .gal-item:hover .gal-plus { opacity:1; transform:scale(1); }
+
+    /* ── TEAM ──────────────────────── */
+    #team { background:var(--black); }
+    .team-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:36px; margin-top:60px;
+    }
+    .master-card { text-align:center; cursor:pointer; }
+    .master-photo {
+      width:100%; height:300px; background:var(--dark2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:80px; margin-bottom:26px;
+      position:relative; overflow:hidden;
+    }
+    .master-photo::before {
+      content:''; position:absolute; inset:0;
+      background:repeating-linear-gradient(-45deg, transparent, transparent 7px, rgba(201,168,76,0.025) 7px, rgba(201,168,76,0.025) 8px);
+    }
+    .master-line {
+      position:absolute; bottom:0; left:0; right:0;
+      height:3px; background:var(--gold);
+      transform:scaleX(0); transition:transform 0.4s ease;
+    }
+    .master-card:hover .master-line { transform:scaleX(1); }
+    .master-name {
+      font-family:'Playfair Display',serif; font-size:22px; font-weight:700;
+      color:var(--cream); margin-bottom:7px;
+    }
+    .master-role {
+      font-family:'Oswald',sans-serif; font-size:10px; font-weight:200;
+      letter-spacing:4px; text-transform:uppercase; color:var(--gold);
+    }
+    .master-exp {
+      font-size:14px; color:var(--gray); margin-top:6px;
+    }
+    .master-skeleton .master-photo { background:var(--dark2); }
+    .master-name-sk, .master-role-sk {
+      height:16px; border-radius:2px; margin:8px auto;
+      background:var(--dark2);
+    }
+    .master-name-sk { width:70%; }
+    .master-role-sk { width:50%; }
+
+    /* ── BOOKING ────────────────────── */
+    #booking {
+      background:var(--dark);
+      border-top:1px solid rgba(201,168,76,0.08);
+    }
+    .booking-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:88px; align-items:start; margin-top:60px;
+    }
+    .form-group { margin-bottom:20px; }
+    .form-label {
+      font-family:'Oswald',sans-serif; font-size:10px; font-weight:200;
+      letter-spacing:3px; text-transform:uppercase; color:var(--gold);
+      display:block; margin-bottom:9px;
+    }
+    .form-input, .form-select {
+      width:100%; background:rgba(255,255,255,0.025);
+      border:1px solid rgba(201,168,76,0.18);
+      color:var(--cream); padding:15px 18px;
+      font-family:'Cormorant Garamond',serif; font-size:17px;
+      outline:none; transition:border-color 0.3s, background 0.3s;
+      -webkit-appearance:none;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color:var(--gold);
+      background:rgba(201,168,76,0.04);
+    }
+    .form-input::placeholder { color:rgba(245,237,214,0.25); }
+    .form-select option { background:var(--dark); color:var(--cream); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .submit-btn {
+      width:100%; background:var(--gold); color:var(--black);
+      border:none; padding:18px;
+      font-family:'Oswald',sans-serif; font-size:12px; font-weight:400;
+      letter-spacing:4px; text-transform:uppercase;
+      cursor:pointer; margin-top:8px;
+      transition:background 0.3s, transform 0.2s;
+      position:relative; overflow:hidden;
+    }
+    .submit-btn:hover { background:var(--gold-l); transform:translateY(-1px); }
+    .submit-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+    .form-msg {
+      padding:14px 18px; margin-top:16px;
+      font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:2px;
+      display:none;
+    }
+    .form-msg.success { background:rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.3); color:var(--green); display:block; }
+    .form-msg.error   { background:rgba(239,68,68,0.10); border:1px solid rgba(239,68,68,0.25); color:var(--red); display:block; }
+
+    .info-card { margin-bottom:36px; padding-bottom:36px; border-bottom:1px solid rgba(201,168,76,0.07); display:flex; gap:18px; align-items:flex-start; }
+    .info-card:last-child { border-bottom:none; margin-bottom:0; }
+    .info-icon { font-size:22px; }
+    .info-card h4 {
+      font-family:'Oswald',sans-serif; font-size:10px; font-weight:400;
+      letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:7px;
+    }
+    .info-card p { font-size:17px; line-height:1.7; color:rgba(245,237,214,0.55); }
+
+    /* ── REVIEWS ────────────────────── */
+    #reviews { background:var(--black); }
+    .reviews-wrap { margin-top:60px; }
+    .reviews-list {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1px; background:rgba(201,168,76,0.06); margin-bottom:48px;
+    }
+    .review-card {
+      background:var(--dark); padding:40px 36px;
+      position:relative;
+    }
+    .review-stars { color:var(--gold); font-size:16px; margin-bottom:18px; letter-spacing:2px; }
+    .review-text { font-size:17px; line-height:1.85; color:rgba(245,237,214,0.65); margin-bottom:22px; font-style:italic; }
+    .review-author {
+      font-family:'Oswald',sans-serif; font-size:11px; font-weight:400;
+      letter-spacing:3px; text-transform:uppercase; color:var(--gold);
+    }
+    .review-date { font-family:'Oswald',sans-serif; font-size:10px; color:var(--gray); margin-top:4px; }
+    .reviews-form {
+      background:var(--dark2); border:1px solid rgba(201,168,76,0.1);
+      padding:48px; max-width:640px; margin:0 auto;
+    }
+    .reviews-form h3 {
+      font-family:'Playfair Display',serif; font-size:28px; font-weight:700;
+      color:var(--cream); margin-bottom:28px;
+    }
+    .star-picker { display:flex; gap:8px; margin-bottom:6px; }
+    .star-btn {
+      font-size:26px; background:none; border:none; cursor:pointer;
+      color:var(--gray); transition:color 0.2s, transform 0.2s;
+    }
+    .star-btn:hover, .star-btn.active { color:var(--gold); transform:scale(1.15); }
+
+    /* ── FOOTER ─────────────────────── */
+    footer {
+      background:var(--dark); border-top:1px solid rgba(201,168,76,0.1);
+      padding:64px 56px 36px;
+    }
+    .footer-top {
+      display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr;
+      gap:60px; margin-bottom:52px;
+    }
+    .footer-brand .logo { font-size:18px; margin-bottom:16px; display:block; }
+    .footer-brand p { font-size:16px; line-height:1.8; color:var(--gray); }
+    .footer-col h4 {
+      font-family:'Oswald',sans-serif; font-size:10px; font-weight:400;
+      letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:20px;
+    }
+    .footer-col a, .footer-col p {
+      display:block; font-size:16px; color:var(--gray);
+      text-decoration:none; margin-bottom:10px; line-height:1.7;
+      transition:color 0.3s;
+    }
+    .footer-col a:hover { color:var(--gold); }
+    .footer-bottom {
+      display:flex; justify-content:space-between; align-items:center;
+      padding-top:32px; border-top:1px solid rgba(201,168,76,0.06);
+    }
+    .footer-bottom p {
+      font-family:'Oswald',sans-serif; font-size:10px; font-weight:200;
+      letter-spacing:2px; color:var(--gray);
+    }
+    .footer-bottom span { color:var(--gold); }
+
+    /* ── TOAST ──────────────────────── */
+    #toast {
+      position:fixed; bottom:32px; right:32px; z-index:9999;
+      background:var(--dark2); border:1px solid rgba(201,168,76,0.2);
+      padding:18px 24px; max-width:340px;
+      font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:2px;
+      color:var(--cream);
+      transform:translateY(90px); opacity:0;
+      transition:transform 0.35s ease, opacity 0.35s ease;
+      border-left:3px solid var(--gold);
+    }
+    #toast.show { transform:translateY(0); opacity:1; }
+    #toast.error { border-left-color:var(--red); }
+
+    /* ── MOBILE NAV ─────────────────── */
+    .mobile-menu {
+      position:fixed; inset:0; z-index:190;
+      background:rgba(9,9,11,0.97);
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:36px;
+      transform:translateX(100%); transition:transform 0.4s ease;
+    }
+    .mobile-menu.open { transform:translateX(0); }
+    .mobile-menu a {
+      font-family:'Playfair Display',serif; font-size:32px; font-weight:700;
+      color:var(--cream); text-decoration:none; transition:color 0.3s;
+    }
+    .mobile-menu a:hover { color:var(--gold); }
+    .mobile-close {
+      position:absolute; top:24px; right:28px;
+      font-size:28px; color:var(--gray); background:none; border:none; cursor:pointer;
+    }
+
+    /* ── RESPONSIVE ─────────────────── */
+    @media(max-width:900px){
+      nav ul { display:none; }
+      .nav-cta { display:none; }
+      .hamburger { display:flex; }
+      section { padding:80px 28px; }
+      nav { padding:18px 28px; }
+      nav.scrolled { padding:12px 28px; }
+      .about-grid, .booking-grid, .footer-top { grid-template-columns:1fr; gap:48px; }
+      .services-grid, .team-grid, .reviews-list { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:repeat(2,1fr); grid-template-rows:auto; }
+      .gal-item:first-child { grid-column:auto; grid-row:auto; }
+      .form-row { grid-template-columns:1fr; }
+      .about-visual { height:340px; }
+      .about-badge { bottom:-14px; right:-14px; width:100px; height:100px; }
+      .about-badge strong { font-size:36px; }
+    }
+    @media(max-width:560px){
+      .hero-btns { flex-direction:column; align-items:center; }
+      .about-stats { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── CUSTOM CURSOR ─────────────── -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ── NAV ──────────────────────── -->
+<nav id="navbar">
+  <a href="#hero" class="logo">NOIR <em>BARBER</em></a>
+  <ul>
+    <li><a href="#about">Biz haqimizda</a></li>
+    <li><a href="#services">Xizmatlar</a></li>
+    <li><a href="#team">Ustalar</a></li>
+    <li><a href="#reviews">Izohlar</a></li>
+    <li><a href="#booking">Bog'lanish</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('#booking')">Band qilish</button>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ───────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobile()">Biz haqimizda</a>
+  <a href="#services" onclick="closeMobile()">Xizmatlar</a>
+  <a href="#team" onclick="closeMobile()">Ustalar</a>
+  <a href="#reviews" onclick="closeMobile()">Izohlar</a>
+  <a href="#booking" onclick="closeMobile()">Band qilish</a>
+</div>
+
+<!-- ── HERO ──────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Toshkent · Premium Sartaroshxona · 2016</div>
+    <h1 class="hero-h1">
+      NOIR<br/>
+      <span class="italic">x</span> <span class="accent">BARBER</span>
+    </h1>
+    <p class="hero-sub">Klassika va zamonaviylikning uyg'unligi</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-gold">Band qilish</a>
+      <a href="#services" class="btn-outline">Xizmatlar</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    Pastga aylanish
+  </div>
+</section>
+
+<!-- ── MARQUEE ────────────────────── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ── ABOUT ──────────────────────── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-box">💈</div>
+      <div class="about-badge">
+        <strong>10</strong>
+        <span>Yillik tajriba</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="sec-tag">Biz haqimizda</div>
+      <h2 class="sec-title">San'at darajasidagi<br/><em>sartaroshlik</em></h2>
+      <p style="margin-top:28px">
+        Noir Barber — 2016-yildan beri Toshkentning eng prestijli sartaroshxonasi. Biz har bir mijozni alohida e'tibor va professional yondashuvimiz bilan kutib olamiz.
+      </p>
+      <p>
+        Yuqori sifatli mahsulotlar, tajribali ustalar va noyob atmosfera — bu biz taklif etadigan tajriba. Sochlaringiz nafaqat kesib-tozalanadi, balki sizning shaxsiyatingizga mos shaklga keltiriladi.
+      </p>
+      <div class="about-stats" id="statsBlock">
+        <div class="stat">
+          <strong id="statBookings">—</strong>
+          <span>Buyurtmalar</span>
+        </div>
+        <div class="stat">
+          <strong id="statRating">—</strong>
+          <span>Reyting</span>
+        </div>
+        <div class="stat">
+          <strong>3</strong>
+          <span>Usta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ───────────────────── -->
+<section id="services">
+  <div class="sec-tag">Xizmatlar</div>
+  <h2 class="sec-title">Biz taklif etadigan<br/><em>xizmatlar</em></h2>
+  <div class="services-grid" id="servicesGrid">
+    <!-- Skeleton -->
+    <div class="svc-card svc-skeleton" style="height:240px;"></div>
+    <div class="svc-card svc-skeleton" style="height:240px;"></div>
+    <div class="svc-card svc-skeleton" style="height:240px;"></div>
+    <div class="svc-card svc-skeleton" style="height:240px;"></div>
+    <div class="svc-card svc-skeleton" style="height:240px;"></div>
+    <div class="svc-card svc-skeleton" style="height:240px;"></div>
+  </div>
+</section>
+
+<!-- ── GALLERY ────────────────────── -->
+<section id="gallery">
+  <div class="sec-tag">Galerya</div>
+  <h2 class="sec-title">Bizning <em>ishlarimiz</em></h2>
+  <div class="gallery-grid">
+    <div class="gal-item"><div class="gal-inner">🧔</div><div class="gal-overlay"><div class="gal-plus">+</div></div></div>
+    <div class="gal-item"><div class="gal-inner">✂️</div><div class="gal-overlay"><div class="gal-plus">+</div></div></div>
+    <div class="gal-item"><div class="gal-inner">💈</div><div class="gal-overlay"><div class="gal-plus">+</div></div></div>
+    <div class="gal-item"><div class="gal-inner">🪒</div><div class="gal-overlay"><div class="gal-plus">+</div></div></div>
+    <div class="gal-item"><div class="gal-inner">💇</div><div class="gal-overlay"><div class="gal-plus">+</div></div></div>
+  </div>
+</section>
+
+<!-- ── TEAM ───────────────────────── -->
+<section id="team">
+  <div class="sec-tag">Jamoa</div>
+  <h2 class="sec-title">Bizning <em>ustalar</em></h2>
+  <div class="team-grid" id="teamGrid">
+    <!-- Skeleton placeholders -->
+    <div class="master-card master-skeleton">
+      <div class="master-photo" style="font-size:0"></div>
+      <div class="master-name-sk svc-skeleton"></div>
+      <div class="master-role-sk svc-skeleton"></div>
+    </div>
+    <div class="master-card master-skeleton">
+      <div class="master-photo" style="font-size:0"></div>
+      <div class="master-name-sk svc-skeleton"></div>
+      <div class="master-role-sk svc-skeleton"></div>
+    </div>
+    <div class="master-card master-skeleton">
+      <div class="master-photo" style="font-size:0"></div>
+      <div class="master-name-sk svc-skeleton"></div>
+      <div class="master-role-sk svc-skeleton"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ────────────────────── -->
+<section id="booking">
+  <div class="sec-tag">Band qilish</div>
+  <h2 class="sec-title">Vaqt <em>belgilash</em></h2>
+  <div class="booking-grid">
+
+    <!-- FORM -->
+    <div>
+      <div class="form-group">
+        <label class="form-label">Ismingiz *</label>
+        <input class="form-input" id="bName" type="text" placeholder="Ism Familiya"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Telefon *</label>
+        <input class="form-input" id="bPhone" type="tel" placeholder="+998 90 123 45 67"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Xizmat *</label>
+        <select class="form-select" id="bService">
+          <option value="">— Tanlang —</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Usta *</label>
+        <select class="form-select" id="bMaster">
+          <option value="">— Tanlang —</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Sana *</label>
+          <input class="form-input" id="bDate" type="date"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vaqt *</label>
+          <select class="form-select" id="bTime">
+            <option value="">— Tanlang —</option>
+          </select>
+        </div>
+      </div>
+      <button class="submit-btn" id="bookBtn" onclick="submitBooking()">Band qilish</button>
+      <div class="form-msg" id="bookMsg"></div>
+    </div>
+
+    <!-- INFO -->
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--cream);margin-bottom:36px;">
+        Ish vaqtlari va<br/><em>manzil</em>
+      </h3>
+      <div class="info-card">
+        <div class="info-icon">🕐</div>
+        <div>
+          <h4>Ish vaqti</h4>
+          <p>Dushanba — Shanba<br/>09:00 — 21:00<br/>Yakshanba: 10:00 — 18:00</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Manzil</h4>
+          <p>Toshkent sh., Chilonzor tumani<br/>Bunyodkor ko'chasi, 12-uy</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>Telefon</h4>
+          <p>+998 71 123 45 67<br/>+998 90 000 00 00</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💬</div>
+        <div>
+          <h4>Ijtimoiy tarmoqlar</h4>
+          <p>Instagram: @noir.barber.uz<br/>Telegram: @noirbarber</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ────────────────────── -->
+<section id="reviews">
+  <div class="sec-tag">Izohlar</div>
+  <h2 class="sec-title">Mijozlar <em>fikrlari</em></h2>
+  <div class="reviews-wrap">
+    <div class="reviews-list" id="reviewsList"></div>
+
+    <!-- Add review form -->
+    <div class="reviews-form">
+      <h3>Izoh <em>qoldiring</em></h3>
+      <div class="form-group">
+        <label class="form-label">Ismingiz *</label>
+        <input class="form-input" id="rName" type="text" placeholder="Ism"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Baho *</label>
+        <div class="star-picker" id="starPicker">
+          <button class="star-btn" data-v="1" onclick="setStar(1)">★</button>
+          <button class="star-btn" data-v="2" onclick="setStar(2)">★</button>
+          <button class="star-btn" data-v="3" onclick="setStar(3)">★</button>
+          <button class="star-btn" data-v="4" onclick="setStar(4)">★</button>
+          <button class="star-btn active" data-v="5" onclick="setStar(5)">★</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Izoh *</label>
+        <textarea class="form-input" id="rText" rows="4" placeholder="Fikringizni yozing..." style="resize:vertical;"></textarea>
+      </div>
+      <button class="submit-btn" id="reviewBtn" onclick="submitReview()">Yuborish</button>
+      <div class="form-msg" id="reviewMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">NOIR <em style="color:var(--cream);font-style:normal">BARBER</em></span>
+      <p>Toshkentning eng nufuzli sartaroshxonasi. Klassik an'analar va zamonaviy uslubning mukammal uyg'unligi.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Havolalar</h4>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#services">Xizmatlar</a>
+      <a href="#team">Ustalar</a>
+      <a href="#reviews">Izohlar</a>
+    </div>
+    <div class="footer-col">
+      <h4>Xizmatlar</h4>
+      <p>Soch olish</p>
+      <p>Soqol olish</p>
+      <p>Soch bo'yash</p>
+      <p>Bosh massaji</p>
+    </div>
+    <div class="footer-col">
+      <h4>Aloqa</h4>
+      <p>+998 71 123 45 67</p>
+      <p>Chilonzor, Bunyodkor 12</p>
+      <p>09:00 – 21:00</p>
+      <a href="#booking">Band qilish →</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>Noir Barber</span>. Barcha huquqlar himoyalangan.</p>
+    <p>Developed with ♥ in Toshkent</p>
+  </div>
+</footer>
+
+<!-- ── TOAST ──────────────────────── -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════ -->
+<script>
+  // ── Config ─────────────────────────
+  const API = 'http://localhost:3000/api';
+  let selectedRating = 5;
+  let servicesData   = [];
+  let mastersData    = [];
+
+  // ── Custom Cursor ───────────────────
+  const cur  = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  if(cur && ring){
+    document.addEventListener('mousemove', e => {
+      cur.style.left  = e.clientX + 'px';
+      cur.style.top   = e.clientY + 'px';
+      ring.style.left = e.clientX + 'px';
+      ring.style.top  = e.clientY + 'px';
+    });
+  }
+  // Cursor styles injected
+  const cs = document.createElement('style');
+  cs.textContent = `
+    #cursor{width:9px;height:9px;border-radius:50%;background:var(--gold);position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;}
+    #cursor-ring{width:34px;height:34px;border-radius:50%;border:1px solid rgba(201,168,76,0.45);position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0.18s ease,top 0.18s ease;}
+    body{cursor:none;}
+    a,button{cursor:none;}
+  `;
+  document.head.appendChild(cs);
+
+  // ── Navbar scroll ───────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    highlightNav();
+  });
+
+  // ── Active nav link ─────────────────
+  function highlightNav(){
+    const secs = ['about','services','gallery','team','booking','reviews'];
+    const scrollY = window.scrollY + 100;
+    secs.forEach(id => {
+      const el = document.getElementById(id);
+      const a  = document.querySelector(`nav a[href="#${id}"]`);
+      if(!el || !a) return;
+      const top = el.offsetTop, bot = top + el.offsetHeight;
+      a.classList.toggle('active', scrollY >= top && scrollY < bot);
+    });
+  }
+
+  // ── Hamburger ───────────────────────
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('mobileClose').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+  function closeMobile(){ document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // ── Scroll helper ───────────────────
+  function scrollTo(sel){
+    const el = document.querySelector(sel);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  }
+
+  // ── Marquee ─────────────────────────
+  const marqueeItems = ['✂️ Soch olish','🪒 Soqol olish','💈 Klassik xizmat','🎨 Soch bo\'yash','🧖 Massaj','💎 Qash olish'];
+  const track = document.getElementById('marqueeTrack');
+  let marqueeHTML = '';
+  for(let i=0; i<4; i++){
+    marqueeItems.forEach(t => {
+      marqueeHTML += `<span class="marquee-item">${t}</span><span class="marquee-dot"></span>`;
+    });
+  }
+  track.innerHTML = marqueeHTML;
+
+  // ── Toast ───────────────────────────
+  function showToast(msg, isError=false){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = isError ? 'error show' : 'show';
+    clearTimeout(t._timeout);
+    t._timeout = setTimeout(() => { t.classList.remove('show'); }, 3800);
+  }
+
+  // ── Fade-in on scroll ───────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section').forEach(s => {
+    s.style.opacity = '0';
+    s.style.transform = 'translateY(28px)';
+    s.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(s);
+  });
+
+  // ══════════════════════════════════
+  // API CALLS
+  // ══════════════════════════════════
+
+  // ── Load services ───────────────────
+  async function loadServices(){
+    try {
+      const res  = await fetch(`${API}/services`);
+      const data = await res.json();
+      if(!data.success) throw new Error();
+      servicesData = data.data;
+      renderServices(servicesData);
+      populateServiceSelect(servicesData);
+    } catch {
+      document.getElementById('servicesGrid').innerHTML =
+        '<div style="padding:40px;color:var(--gray);font-family:Oswald,sans-serif;letter-spacing:2px;grid-column:1/-1">Server bilan bog\'lanib bo\'lmadi. Node.js serverni ishga tushiring.</div>';
+    }
+  }
+
+  function renderServices(list){
+    const grid = document.getElementById('servicesGrid');
+    grid.innerHTML = list.map(s => `
+      <div class="svc-card" onclick="selectService(${s.id})">
+        <span class="svc-icon">${s.icon}</span>
+        <div class="svc-name">${s.name}</div>
+        <div class="svc-desc">Professional usta tomonidan yuqori sifatli xizmat</div>
+        <div class="svc-price"><strong>${(s.price/1000).toFixed(0)}K</strong> so'm · ${s.duration} daqiqa</div>
+      </div>
+    `).join('');
+  }
+
+  function selectService(id){
+    document.getElementById('bService').value = id;
+    document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+  }
+
+  function populateServiceSelect(list){
+    const sel = document.getElementById('bService');
+    sel.innerHTML = '<option value="">— Tanlang —</option>' +
+      list.map(s => `<option value="${s.id}">${s.name} — ${(s.price/1000).toFixed(0)}K so'm</option>`).join('');
+  }
+
+  // ── Load masters ────────────────────
+  async function loadMasters(){
+    try {
+      const res  = await fetch(`${API}/masters`);
+      const data = await res.json();
+      if(!data.success) throw new Error();
+      mastersData = data.data;
+      renderMasters(mastersData);
+      populateMasterSelect(mastersData);
+    } catch {
+      document.getElementById('teamGrid').innerHTML =
+        '<div style="padding:40px;color:var(--gray);font-family:Oswald,sans-serif;letter-spacing:2px;grid-column:1/-1">Serverdan ma\'lumot yuklashda xato.</div>';
+    }
+  }
+
+  function renderMasters(list){
+    const grid = document.getElementById('teamGrid');
+    grid.innerHTML = list.map(m => `
+      <div class="master-card">
+        <div class="master-photo">
+          <div style="position:relative;z-index:1;font-size:80px">${m.avatar}</div>
+          <div class="master-line"></div>
+        </div>
+        <div class="master-name">${m.name}</div>
+        <div class="master-role">${m.role}</div>
+        <div class="master-exp">${m.exp} yillik tajriba</div>
+      </div>
+    `).join('');
+  }
+
+  function populateMasterSelect(list){
+    const sel = document.getElementById('bMaster');
+    sel.innerHTML = '<option value="">— Tanlang —</option>' +
+      list.map(m => `<option value="${m.id}">${m.name} (${m.role})</option>`).join('');
+  }
+
+  // ── Load reviews ─────────────────────
+  async function loadReviews(){
+    try {
+      const res  = await fetch(`${API}/reviews`);
+      const data = await res.json();
+      if(!data.success) throw new Error();
+      renderReviews(data.data);
+    } catch {
+      document.getElementById('reviewsList').innerHTML =
+        '<div style="padding:40px;color:var(--gray);font-family:Oswald,sans-serif;letter-spacing:2px;grid-column:1/-1">Izohlar yuklanmadi.</div>';
+    }
+  }
+
+  function renderReviews(list){
+    const container = document.getElementById('reviewsList');
+    if(!list.length){
+      container.innerHTML = '<div style="padding:40px;color:var(--gray);font-family:Oswald,sans-serif;letter-spacing:2px;grid-column:1/-1">Hozircha izohlar yo\'q. Birinchi bo\'lib yozing!</div>';
+      return;
+    }
+    container.innerHTML = list.slice(0,6).map(r => `
+      <div class="review-card">
+        <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+        <div class="review-text">"${r.text}"</div>
+        <div class="review-author">${r.name}</div>
+        <div class="review-date">${r.date}</div>
+      </div>
+    `).join('');
+  }
+
+  // ── Load stats ───────────────────────
+  async function loadStats(){
+    try {
+      const res  = await fetch(`${API}/stats`);
+      const data = await res.json();
+      if(!data.success) return;
+      const d = data.data;
+      document.getElementById('statBookings').textContent = d.confirmedBookings + '+';
+      document.getElementById('statRating').textContent   = d.avgRating > 0 ? d.avgRating + '★' : '5★';
+    } catch { /* silent */ }
+  }
+
+  // ── Booking submit ───────────────────
+  async function submitBooking(){
+    const btn  = document.getElementById('bookBtn');
+    const msg  = document.getElementById('bookMsg');
+    const body = {
+      name:      document.getElementById('bName').value.trim(),
+      phone:     document.getElementById('bPhone').value.trim(),
+      serviceId: document.getElementById('bService').value,
+      masterId:  document.getElementById('bMaster').value,
+      date:      document.getElementById('bDate').value,
+      time:      document.getElementById('bTime').value,
+    };
+
+    msg.className = 'form-msg';
+    msg.style.display = 'none';
+
+    if(!body.name || !body.phone || !body.serviceId || !body.masterId || !body.date || !body.time){
+      msg.textContent = 'Barcha maydonlarni to\'ldiring!';
+      msg.classList.add('error');
+      return;
+    }
+
+    btn.disabled     = true;
+    btn.textContent  = 'Yuborilmoqda...';
+
+    try {
+      const res  = await fetch(`${API}/bookings`, {
+        method:  'POST',
+        headers: {'Content-Type':'application/json'},
+        body:    JSON.stringify(body),
+      });
+      const data = await res.json();
+
+      if(data.success){
+        msg.textContent = '✓ ' + data.message;
+        msg.classList.add('success');
+        showToast('✓ Buyurtmangiz qabul qilindi!');
+        // Reset form
+        ['bName','bPhone','bDate'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('bService').value = '';
+        document.getElementById('bMaster').value  = '';
+        document.getElementById('bTime').value    = '';
+        loadStats();
+      } else {
+        msg.textContent = '✕ ' + data.message;
+        msg.classList.add('error');
+        showToast(data.message, true);
+      }
+    } catch {
+      msg.textContent = '✕ Serverga ulanib bo\'lmadi. Node.js ishga tushirilganmi?';
+      msg.classList.add('error');
+    } finally {
+      btn.disabled    = false;
+      btn.textContent = 'Band qilish';
+    }
+  }
+
+  // ── Star rating ──────────────────────
+  function setStar(val){
+    selectedRating = val;
+    document.querySelectorAll('.star-btn').forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.v) <= val);
+    });
+  }
+
+  // ── Review submit ────────────────────
+  async function submitReview(){
+    const btn  = document.getElementById('reviewBtn');
+    const msg  = document.getElementById('reviewMsg');
+    const body = {
+      name:   document.getElementById('rName').value.trim(),
+      rating: selectedRating,
+      text:   document.getElementById('rText').value.trim(),
+    };
+
+    msg.className = 'form-msg';
+    msg.style.display = 'none';
+
+    if(!body.name || !body.text){
+      msg.textContent = 'Ism va izoh maydoni majburiy!';
+      msg.classList.add('error');
+      return;
+    }
+
+    btn.disabled    = true;
+    btn.textContent = 'Yuborilmoqda...';
+
+    try {
+      const res  = await fetch(`${API}/reviews`, {
+        method:  'POST',
+        headers: {'Content-Type':'application/json'},
+        body:    JSON.stringify(body),
+      });
+      const data = await res.json();
+
+      if(data.success){
+        msg.textContent = '✓ ' + data.message;
+        msg.classList.add('success');
+        showToast('✓ Rahmat! Izohingiz qo\'shildi.');
+        document.getElementById('rName').value = '';
+        document.getElementById('rText').value = '';
+        setStar(5);
+        loadReviews();
+        loadStats();
+      } else {
+        msg.textContent = '✕ ' + data.message;
+        msg.classList.add('error');
+      }
+    } catch {
+      msg.textContent = '✕ Serverga ulanib bo\'lmadi.';
+      msg.classList.add('error');
+    } finally {
+      btn.disabled    = false;
+      btn.textContent = 'Yuborish';
+    }
+  }
+
+  // ── Time slots ───────────────────────
+  function populateTimeSlots(){
+    const sel = document.getElementById('bTime');
+    sel.innerHTML = '<option value="">— Tanlang —</option>';
+    const slots = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30',
+                   '13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30',
+                   '17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30'];
+    slots.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = opt.textContent = t;
+      sel.appendChild(opt);
+    });
+  }
+
+  // ── Set min date ─────────────────────
+  function setMinDate(){
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm   = String(d.getMonth()+1).padStart(2,'0');
+    const dd   = String(d.getDate()).padStart(2,'0');
+    document.getElementById('bDate').min = `${yyyy}-${mm}-${dd}`;
+  }
+
+  // ── Init ─────────────────────────────
+  document.addEventListener('DOMContentLoaded', async () => {
+    populateTimeSlots();
+    setMinDate();
+    await Promise.all([loadServices(), loadMasters(), loadReviews(), loadStats()]);
+  });
+</script>
+</body>
+</html>
